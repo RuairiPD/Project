@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonInput,
   IonList, IonItem, IonIcon, IonBackButton, IonButtons } from '@ionic/angular/standalone';
@@ -8,6 +8,9 @@ import { addIcons } from 'ionicons';
 import { trash, checkmarkDone, settingsOutline } from 'ionicons/icons';
 import { Storage } from '@ionic/storage-angular';
 import {trigger, transition, style, animate} from '@angular/animations';
+import { HapticsService } from '../services/haptics.service';
+
+
 
 @Component({
   selector: 'app-shopping-list',
@@ -47,10 +50,13 @@ export class ShoppingListPage implements OnInit {
   newItem = '';
   shoppingList: string[] = [];
 
-  constructor(@Inject(Storage) private storage: Storage) {
-    addIcons({ trash, checkmarkDone, settingsOutline});
-    
-  }
+ constructor(
+  private storage: Storage,
+  private haptics: HapticsService
+) {
+  addIcons({ trash, checkmarkDone, settingsOutline });
+}
+
 
   async ngOnInit() {
     await this.storage.create();
@@ -61,6 +67,8 @@ export class ShoppingListPage implements OnInit {
     console.log('ADD CLICKED', this.newItem);
 
     if (!this.newItem.trim()) return;
+
+    await this.haptics.impact();
 
     this.shoppingList = [...this.shoppingList, this.newItem.trim()];
     this.newItem = '';
