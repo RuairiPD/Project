@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Shopping List</ion-title>
+    <ion-buttons slot="start">
+    <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+   <ion-button routerLink="/settings" fill="clear">
+    <ion-icon name="settings-outline"></ion-icon>
+  </ion-button>
+</ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+
+  <ion-item>
+    <ion-input
+      placeholder="Add item..."
+      [(ngModel)]="newItem"
+      [ngModelOptions]="{standalone: true}">
+    </ion-input>
+
+    <ion-button slot="end" (click)="addItem()">
+      Add
+    </ion-button>
+  </ion-item>
+
+
+  <ion-list *ngIf="shoppingList.length > 0; else emptyList">
+    <ion-item *ngFor="let item of shoppingList; let i = index"@itemAnim>
+      {{ item }}
+
+      <ion-button fill="clear" color="success" slot="end" (click)="completeItem(i)">
+        <ion-icon name="checkmark-done"></ion-icon>
+      </ion-button>
+
+      <ion-button fill="clear" color="danger" slot="end" (click)="removeItem(i)">
+        <ion-icon name="trash"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+
+  <ng-template #emptyList>
+    <p>Your shopping list is empty.</p>
+  </ng-template>
+
+</ion-content>

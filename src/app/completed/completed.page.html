@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Completed Items</ion-title>
+    <ion-buttons slot="start">
+    <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+    <ion-button routerLink="/settings" fill="clear">
+    <ion-icon name="settings-outline"></ion-icon>
+  </ion-button>
+</ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-list *ngIf="completed.length > 0; else empty">
+    <ion-item *ngFor="let item of completed">
+      {{ item }}
+    </ion-item>
+  </ion-list>
+
+  <ng-template #empty>
+    <p>No completed items yet.</p>
+  </ng-template>
+
+  <ion-button expand="block" color="danger" (click)="clearCompleted()">
+    Clear Completed
+  </ion-button>
+
+</ion-content>
